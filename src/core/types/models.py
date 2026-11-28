@@ -161,7 +161,7 @@ class Frequency(IntEnum):
         return WEEKS_TO_P123[self.value]
 
 
-RankByValue = Literal["annualized_alpha_pct", "ic"]
+RankByValue = Literal["annualized_alpha_pct", "ic", "ic_t_stat"]
 
 
 class RankConfigInputSettings(TypedDict, total=False):
@@ -220,7 +220,23 @@ class IcRankConfig(RankConfig):
         return pl.col("ic"), True
 
 
-RANK_CONFIG: dict[RankByValue, RankConfig] = {"annualized_alpha_pct": AnnualizedAlphaPctRankConfig(), "ic": IcRankConfig()}
+class IcTStatRankConfig(RankConfig):
+    metric_label = "IC T-Stat"
+    input_settings = {"step": 0.1, "format": "%.2f"}
+    default = 2.0
+
+    def format_filter(self, v):
+        return v
+
+    def get_sorting(self, high_q):
+        return pl.col("ic_t_stat"), True
+
+
+RANK_CONFIG: dict[RankByValue, RankConfig] = {
+    "annualized_alpha_pct": AnnualizedAlphaPctRankConfig(),
+    "ic": IcRankConfig(),
+    "ic_t_stat": IcTStatRankConfig(),
+}
 
 
 class AnalysisParams(BaseModel):
@@ -228,6 +244,7 @@ class AnalysisParams(BaseModel):
     high_quantile: float = 10.0
     low_quantile: float = 10.0
     min_rank_metric: float = 0.5
+    min_ic_t_stat: float = 0.0
     n_factors: int = 10
     max_na_pct: float = 40.0
     correlation_threshold: float = 0.7

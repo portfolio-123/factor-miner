@@ -11,7 +11,7 @@ def about() -> None:
     assert fl_id
 
     st.markdown("""
-FactorMiner is a tool designed by Portfolio123 to analyze datasets and identify high-alpha factors. It automates univariate (single) factor performance analysis by estimating benchmark Alpha and Beta, tail-weighted information coefficient (IC), underlying t-statistics, factor correlations, and high and low quantile returns.
+FactorMiner is a tool designed by Portfolio123 to analyze datasets and identify high-alpha factors. It automates univariate (single) factor performance analysis by estimating benchmark Alpha and Beta, tail-weighted information coefficient (IC), IC t-statistic, underlying t-statistics, factor correlations, and high and low quantile returns.
 
 Based on your ranking and threshold settings, FactorMiner isolates a refined list of "best factors”. These results can be integrated into Portfolio123 Ranking Systems, Screens, and AIFactor, or exported for use in your own proprietary research and trading workflows. 
         """)
@@ -31,7 +31,7 @@ To begin, click on [New Analysis](/create?fl_id={fl_id}) to open the Create Anal
 
 | Parameter | Default | Description |
 | :--- | :--- | :--- |
-| **Rank By** | Alpha | The metric used to rank factors (Annualized Alpha or IC) |
+| **Rank By** | Alpha | The metric used to rank factors (Annualized Alpha, IC or IC T-Stat) |
 | **Factor Sorting** | Auto-detect direction | Determines the sort direction for each factor. By default, sort direction is assigned automatically based on IC analysis to ensure IC > 0. Disabling auto-assignment allows manual sort direction configuration (not recommended). |
 | **High Quantile (%)** | 10.0 | Percentage of top-ranked stocks included in the high quantile (H) portfolio. If set to 0, only the low quantile is considered and factors are ranked using short-only portfolio construction logic. |
 | **Low Quantile (%)** | 10.0 | Percentage of bottom-ranked stocks included in the low quantile (L) portfolio. If set to 0, only the high quantile is considered and factors are ranked using long-only portfolio construction logic. |
@@ -45,6 +45,7 @@ Under **Analysis Filters**, specify the criteria a factor must meet to be includ
 | :--- | :--- | :--- |
 | **Min. Alpha** | 0.50 | The minimum Alpha required for a factor to be selected. For "Low-only" portfolios, this acts as a maximum threshold. |
 | **Min. IC** | 0.01 | Minimum information coefficient threshold for factor selection. |
+| **Min. IC T-Stat** | 0.00 (2.00 when ranking by IC T-Stat) | Minimum IC t-statistic threshold for factor selection. It applies on top of the Min. Alpha or Min. IC threshold. |
 | **Max. Factors** | 10.0 | Maximum number of factors to include in the final "best factors" list. |
 | **Max. NA (%)** | 40.0 | The maximum allowable percentage of missing data points across the dataset. |
 | **Correlation Threshold** | 0.50 | Maximum allowed correlation between selected factors, ensuring diversification. |
@@ -52,13 +53,14 @@ Under **Analysis Filters**, specify the criteria a factor must meet to be includ
 ## Analysis Results
 
 Once the analysis is complete, you can explore your data through three views: 
-- **Best Factors** - A list of factors with the highest (or lowest) annualized alpha or highest IC that satisfy all filter requirements. 
-- **All Factors** -  A complete list of factors ranked by annualized alpha (or IC) and color-coded based on filter violations.
+- **Best Factors** - A list of factors with the highest (or lowest) annualized alpha, or highest IC or IC t-stat, that satisfy all filter requirements. 
+- **All Factors** -  A complete list of factors ranked by annualized alpha (or IC, or IC t-stat) and color-coded based on filter violations.
 - **Correlations** - The correlation matrix for the "best factors" selection, along with a list of pairwise correlation conflicts that led to factor exclusions. 
 
 ### Methodology Notes
 - **Portfolio Construction**: Alpha and Beta are calculated and ranked based on the portfolio construction method selected. For high-only (H) and high-low (H-L) construction, higher Alphas are preferred.
 - **H−L Logic**: H−L construction assumes equal weighting of long positions in the H quantile and short positions in the L quantile, held until the next rebalancing date (as determined by dataset frequency). 
+- **IC T-Stat**: The t-statistic of the per-date ICs (mean IC divided by its standard error). Unlike the raw IC, it penalizes factors whose IC varies a lot from one period to the next.
 - **Low-only (L) Logic**: For low-only (L) construction, lower Alphas are preferred; however, portfolio statistics are still calculated using long-only logic (buying the low quantile).
 
 ## Further Processing

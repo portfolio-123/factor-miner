@@ -173,6 +173,7 @@ def _build_row(a: AnalysisSummary, ds: DatasetConfig) -> dict[str, str]:
     params_dict: dict[str, object] = {
         "max.n": p.n_factors,
         p.rank_by: p.min_rank_metric,
+        **({"ic_t_stat": p.min_ic_t_stat} if p.rank_by != "ic_t_stat" and "min_ic_t_stat" in p.model_fields_set else {}),
         "corr": p.correlation_threshold,
         "high": f"{int(p.high_quantile)}%",
         "low": f"{int(p.low_quantile)}%",
