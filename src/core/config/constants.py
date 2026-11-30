@@ -27,5 +27,6 @@ CLASSIFICATION_COLORS = {
     "correlation_conflict": ("#ef9a9a", "Correlation Conflict"),
     "high_na": ("#fff59d", "High NA %"),
     "below_rank_metric": ("#ffcc80", "Below Min. Rank Metric"),
+    "below_ic_t_stat": ("#ce93d8", "Below Min. IC T-Stat"),
     "n_limit": ("#b0bec5", "Max. Factors Reached"),
 }
