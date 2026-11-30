@@ -189,10 +189,9 @@ def _render_settings(fl_id: str) -> None:
             st.number_input(
                 "Min. IC T-Stat", step=0.1, format="%.2f", key="min_ic_t_stat", help="Factors with a lower IC t-statistic will be excluded"
             )
-    col2, col3, col4 = cols[-3:]
-    with col2:
+    with cols[-3]:
         st.number_input("Max. Factors", min_value=1, step=1, key="n_factors", help="Maximum number of 'Best Factors' to select")
-    with col3:
+    with cols[-2]:
         st.number_input(
             "Max. NA (%)",
             min_value=0.0,
@@ -201,7 +200,7 @@ def _render_settings(fl_id: str) -> None:
             key="max_na_pct",
             help="If a factor has a higher percentage of NAs, it will be excluded",
         )
-    with col4:
+    with cols[-1]:
         st.slider(
             "Correlation Threshold",
             min_value=0.0,

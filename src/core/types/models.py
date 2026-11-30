@@ -252,6 +252,10 @@ class AnalysisParams(BaseModel):
     asc_factors: list[str] = []
     auto_detect_direction: bool = True
 
+    @property
+    def has_min_ic_t_stat_filter(self) -> bool:
+        return self.rank_by != "ic_t_stat" and "min_ic_t_stat" in self.model_fields_set
+
 
 class NormalizationConfig(BaseModel):
     model_config = ConfigDict(extra="ignore")
