@@ -45,7 +45,7 @@ Under **Analysis Filters**, specify the criteria a factor must meet to be includ
 | :--- | :--- | :--- |
 | **Min. Alpha** | 0.50 | The minimum Alpha required for a factor to be selected. For "Low-only" portfolios, this acts as a maximum threshold. |
 | **Min. IC** | 0.01 | Minimum information coefficient threshold for factor selection. |
-| **Min. IC T-Stat** | 0.00 (2.00 when ranking by IC T-Stat) | Minimum IC t-statistic threshold for factor selection. It applies on top of the Min. Alpha or Min. IC threshold. |
+| **Min. IC T-Stat** | 0.00 (1.5 when ranking by IC T-Stat) | Minimum IC t-statistic threshold for factor selection. It applies on top of the Min. Alpha or Min. IC threshold. |
 | **Max. Factors** | 10.0 | Maximum number of factors to include in the final "best factors" list. |
 | **Max. NA (%)** | 40.0 | The maximum allowable percentage of missing data points across the dataset. |
 | **Correlation Threshold** | 0.50 | Maximum allowed correlation between selected factors, ensuring diversification. |

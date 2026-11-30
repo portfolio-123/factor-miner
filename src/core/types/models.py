@@ -223,7 +223,7 @@ class IcRankConfig(RankConfig):
 class IcTStatRankConfig(RankConfig):
     metric_label = "IC T-Stat"
     input_settings = {"step": 0.1, "format": "%.2f"}
-    default = 2.0
+    default = 1.5
 
     def format_filter(self, v):
         return v
