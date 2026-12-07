@@ -168,6 +168,7 @@ def results() -> None:
             factor_classifications=factor_classifications,
             key="all_factors",
             sortable=True,
+            rank_by=rank_by,
         )
 
     with correlations_tab:
