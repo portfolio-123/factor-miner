@@ -52,6 +52,8 @@ def select_best_factors(
                 else (pl.col(params.rank_by) < params.min_rank_metric)
             )
             .then(pl.lit("below_rank_metric"))
+            .when(pl.lit(params.rank_by != "ic_t_stat") & (pl.col("ic_t_stat") < params.min_ic_t_stat))
+            .then(pl.lit("below_ic_t_stat"))
             .alias("status")
         )
         .collect()

@@ -48,7 +48,7 @@ def _submit_analysis(fl_id: str) -> None:
     analysis_id = AnalysisService(user_uid).next_analysis_id(fl_id)
 
     try:
-        params = AnalysisParams(**{field: st.session_state[field] for field in AnalysisParams.model_fields})
+        params = AnalysisParams(**{field: st.session_state[field] for field in AnalysisParams.model_fields if field in st.session_state})
         AnalysisService(user_uid).start(
             fl_id, analysis_id, dataset_version, params, api_credentials=st.session_state.get("api_credentials")
         )
@@ -173,9 +173,10 @@ def _render_settings(fl_id: str) -> None:
             factor_sorting_dialog(analyzable_factors, asc_factors)
 
     section_header("Analysis Filters")
-    col1, col2, col3, col4 = st.columns(4)
-    with col1:
-        rank_by = st.session_state["rank_by"]
+    rank_by = st.session_state["rank_by"]
+    show_ic_t_stat_filter = rank_by != "ic_t_stat"
+    cols = st.columns(5 if show_ic_t_stat_filter else 4)
+    with cols[0]:
         rank_config = RANK_CONFIG[rank_by]
         metric_label = rank_config.metric_label
         input_settings = rank_config.input_settings
@@ -183,9 +184,14 @@ def _render_settings(fl_id: str) -> None:
         st.number_input(
             ("Max. " if st.session_state.get("high_quantile") == 0 else "Min. ") + metric_label, **input_settings, key="min_rank_metric"
         )
-    with col2:
+    if show_ic_t_stat_filter:
+        with cols[1]:
+            st.number_input(
+                "Min. IC T-Stat", step=0.1, format="%.2f", key="min_ic_t_stat", help="Factors with a lower IC t-statistic will be excluded"
+            )
+    with cols[-3]:
         st.number_input("Max. Factors", min_value=1, step=1, key="n_factors", help="Maximum number of 'Best Factors' to select")
-    with col3:
+    with cols[-2]:
         st.number_input(
             "Max. NA (%)",
             min_value=0.0,
@@ -194,7 +200,7 @@ def _render_settings(fl_id: str) -> None:
             key="max_na_pct",
             help="If a factor has a higher percentage of NAs, it will be excluded",
         )
-    with col4:
+    with cols[-1]:
         st.slider(
             "Correlation Threshold",
             min_value=0.0,

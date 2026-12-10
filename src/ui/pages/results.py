@@ -121,6 +121,7 @@ def results() -> None:
                 ("Max. Factors", p.n_factors),
                 ("Factor Sort", "Automatic" if p.auto_detect_direction else "Manual"),
                 (("Max. " if analysis.params.high_quantile == 0 else "Min. ") + metric_label, rank_config.format_filter(p.min_rank_metric)),
+                *([("Min. IC T-Stat", p.min_ic_t_stat)] if p.has_min_ic_t_stat_filter else []),
                 ("Max. Correlation", p.correlation_threshold),
                 ("Max. NA", f"{p.max_na_pct}%"),
                 ("Max. Return", f"{p.max_return_pct}%"),
@@ -167,6 +168,7 @@ def results() -> None:
             factor_classifications=factor_classifications,
             key="all_factors",
             sortable=True,
+            rank_by=rank_by,
         )
 
     with correlations_tab:

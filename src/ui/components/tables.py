@@ -50,10 +50,12 @@ FORMAT_SPEC = {
 }
 
 
-def _build_legend_html(factor_classifications: dict[str, str]) -> str:
+def _build_legend_html(factor_classifications: dict[str, str], rank_by: str | None) -> str:
     counts = Counter(factor_classifications.values())
     items: list[str] = []
     for cls_key, (color, label) in CLASSIFICATION_COLORS.items():
+        if cls_key == "below_ic_t_stat" and rank_by == "ic_t_stat":
+            continue
         items.append(
             f'<div style="display: flex; align-items: center; gap: 6px;">'
             f'<span style="display: inline-block; width: 16px; height: 16px; '
@@ -120,6 +122,7 @@ def render_results_table(
     key="results",
     *,
     sortable=False,
+    rank_by: str | None = None,
 ) -> None:
     fl_id = st.query_params.get("fl_id")
     formulas_data = st.session_state.get("formulas_data")
@@ -143,7 +146,7 @@ def render_results_table(
 
     row_colors = None
     if factor_classifications is not None:
-        st.html(_build_legend_html(factor_classifications))
+        st.html(_build_legend_html(factor_classifications, rank_by))
         row_colors = [
             CLASSIFICATION_COLORS.get(factor_classifications[f], ("#ffffff", None))[0] for f in ui_display.get_column("Factor").to_list()
         ]
@@ -173,6 +176,7 @@ def _build_row(a: AnalysisSummary, ds: DatasetConfig) -> dict[str, str]:
     params_dict: dict[str, object] = {
         "max.n": p.n_factors,
         p.rank_by: p.min_rank_metric,
+        **({"ic_t_stat": p.min_ic_t_stat} if p.has_min_ic_t_stat_filter else {}),
         "corr": p.correlation_threshold,
         "high": f"{int(p.high_quantile)}%",
         "low": f"{int(p.low_quantile)}%",
